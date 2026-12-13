@@ -10,28 +10,38 @@ import mekanism.common.integration.computer.SpecialComputerMethodWrapper.Compute
 import mekanism.common.integration.computer.annotation.MethodFactory;
 
 @MethodFactory(target = TileEntitySingularityCompressor.class)
-public final class TileEntitySingularityCompressor$ComputerHandler extends ComputerMethodFactory<TileEntitySingularityCompressor> {
+public final class TileEntitySingularityCompressor$ComputerHandler extends
+                                                                   ComputerMethodFactory<TileEntitySingularityCompressor> {
 
     public TileEntitySingularityCompressor$ComputerHandler() {
-        register(MethodData.builder("getInput", TileEntitySingularityCompressor$ComputerHandler::inputSlot$getInput).returnType(ItemStack.class));
-        register(MethodData.builder("getOutput", TileEntitySingularityCompressor$ComputerHandler::outputSlot$getOutput).returnType(ItemStack.class));
-        register(MethodData.builder("getEnergyItem", TileEntitySingularityCompressor$ComputerHandler::energySlot$getEnergyItem).returnType(ItemStack.class));
-        register(MethodData.builder("getEnergyUsage", TileEntitySingularityCompressor$ComputerHandler::getEnergyUsage_0).returnType(long.class));
+        register(MethodData.builder("getInput", TileEntitySingularityCompressor$ComputerHandler::inputSlot$getInput)
+                .returnType(ItemStack.class));
+        register(MethodData.builder("getOutput", TileEntitySingularityCompressor$ComputerHandler::outputSlot$getOutput)
+                .returnType(ItemStack.class));
+        register(MethodData
+                .builder("getEnergyItem", TileEntitySingularityCompressor$ComputerHandler::energySlot$getEnergyItem)
+                .returnType(ItemStack.class));
+        register(MethodData.builder("getEnergyUsage", TileEntitySingularityCompressor$ComputerHandler::getEnergyUsage_0)
+                .returnType(long.class));
     }
 
-    public static Object inputSlot$getInput(TileEntitySingularityCompressor subject, BaseComputerHelper helper) throws ComputerException {
+    public static Object inputSlot$getInput(TileEntitySingularityCompressor subject,
+                                            BaseComputerHelper helper) throws ComputerException {
         return helper.convert(ComputerIInventorySlotWrapper.getStack(subject.inputSlot));
     }
 
-    public static Object outputSlot$getOutput(TileEntitySingularityCompressor subject, BaseComputerHelper helper) throws ComputerException {
+    public static Object outputSlot$getOutput(TileEntitySingularityCompressor subject,
+                                              BaseComputerHelper helper) throws ComputerException {
         return helper.convert(ComputerIInventorySlotWrapper.getStack(subject.outputSlot));
     }
 
-    public static Object energySlot$getEnergyItem(TileEntitySingularityCompressor subject, BaseComputerHelper helper) throws ComputerException {
+    public static Object energySlot$getEnergyItem(TileEntitySingularityCompressor subject,
+                                                  BaseComputerHelper helper) throws ComputerException {
         return helper.convert(ComputerIInventorySlotWrapper.getStack(subject.energySlot));
     }
 
-    public static Object getEnergyUsage_0(TileEntitySingularityCompressor subject, BaseComputerHelper helper) throws ComputerException {
+    public static Object getEnergyUsage_0(TileEntitySingularityCompressor subject,
+                                          BaseComputerHelper helper) throws ComputerException {
         return helper.convert(subject.getActive() ? subject.getEnergyContainer().getEnergyPerTick() : 0L);
     }
 }

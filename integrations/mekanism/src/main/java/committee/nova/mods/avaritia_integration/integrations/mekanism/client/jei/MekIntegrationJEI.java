@@ -39,7 +39,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerCategories(IRecipeCategoryRegistration registry) {
+    public void registerCategories(@NotNull IRecipeCategoryRegistration registry) {
         if (!shouldLoad()) {
             return;
         }
@@ -51,7 +51,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerRecipes(IRecipeRegistration registry) {
+    public void registerRecipes(@NotNull IRecipeRegistration registry) {
         if (!shouldLoad()) {
             return;
         }
@@ -66,7 +66,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
+    public void registerRecipeCatalysts(@NotNull IRecipeCatalystRegistration registry) {
         if (!shouldLoad()) {
             return;
         }

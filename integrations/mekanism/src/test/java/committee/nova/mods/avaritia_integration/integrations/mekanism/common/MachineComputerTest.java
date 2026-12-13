@@ -90,9 +90,10 @@ class MachineComputerTest {
         assertEquals(tile.getEnergyContainer().getEnergyPerTick(), methods.call("getEnergyUsage"));
     }
 
-    private static void assertSlots(TileEntityMekanism tile, Methods methods, String inputName) throws ComputerException {
+    private static void assertSlots(TileEntityMekanism tile, Methods methods,
+                                    String inputName) throws ComputerException {
         int slot = 0;
-        for (String name : new String[]{inputName, "getOutput", "getEnergyItem"}) {
+        for (String name : new String[] { inputName, "getOutput", "getEnergyItem" }) {
             setItem(tile, slot, slot + 1);
             assertEquals(item(slot + 1), methods.call(name));
             slot++;
@@ -100,7 +101,8 @@ class MachineComputerTest {
     }
 
     private static void setItem(TileEntityMekanism tile, int slot, int count) {
-        ((BasicInventorySlot) tile.getInventorySlots(null).get(slot)).setStackUnchecked(new ItemStack(Items.DIAMOND, count));
+        ((BasicInventorySlot) tile.getInventorySlots(null).get(slot))
+                .setStackUnchecked(new ItemStack(Items.DIAMOND, count));
     }
 
     private static Map<String, Object> item(int count) {
@@ -116,19 +118,20 @@ class MachineComputerTest {
     }
 
     static Stream<Arguments> factories() {
-        return Arrays.stream(MekIntegrationUtils.getFactoryTier()).flatMap(tier ->
-                Arrays.stream(MekIntegrationFactoryType.values()).map(type -> Arguments.of(tier, type)));
+        return Arrays.stream(MekIntegrationUtils.getFactoryTier()).flatMap(
+                tier -> Arrays.stream(MekIntegrationFactoryType.values()).map(type -> Arguments.of(tier, type)));
     }
 
     private static TileEntityMIFactory<?> factory(FactoryTier tier, MekIntegrationFactoryType type) {
         var block = MekIntegrationBlocks.getMekIntegrationFactory(tier, type).get();
-        return MekIntegrationTileEntityTypes.getFactoryTile(tier, type).get().create(BlockPos.ZERO, block.defaultBlockState());
+        return MekIntegrationTileEntityTypes.getFactoryTile(tier, type).get().create(BlockPos.ZERO,
+                block.defaultBlockState());
     }
 
     @ParameterizedTest
     @MethodSource("factories")
     void factoryBindsSlotsProgressAndValidatesIndices(FactoryTier tier, MekIntegrationFactoryType type)
-            throws ComputerException {
+                                                                                                        throws ComputerException {
         var tile = factory(tier, type);
         var methods = new Methods(tile);
         int process = tier.processes - 1;
@@ -141,7 +144,8 @@ class MachineComputerTest {
         if (type == MekIntegrationFactoryType.NEUTRON_COLLECTING) {
             assertTank(tile.getChemicalTanks(null).get(process), methods, process);
             setItem(tile, process, 4);
-            assertIndexRejected(methods, tier.processes, "getInputCapacity", "getInputNeeded", "getInputFilledPercentage");
+            assertIndexRejected(methods, tier.processes, "getInputCapacity", "getInputNeeded",
+                    "getInputFilledPercentage");
         } else {
             setItem(tile, process * 2, 3);
             setItem(tile, process * 2 + 1, 4);
@@ -168,7 +172,7 @@ class MachineComputerTest {
         var methods = new Methods(tile);
         methods.call("setAutoSort", true);
         assertEquals(true, methods.call("isAutoSortEnabled"));
-        for (var mode : new SecurityMode[]{SecurityMode.PRIVATE, SecurityMode.TRUSTED}) {
+        for (var mode : new SecurityMode[] { SecurityMode.PRIVATE, SecurityMode.TRUSTED }) {
             tile.getSecurity().setMode(mode);
             assertThrows(ComputerException.class, () -> methods.call("setAutoSort", false));
             assertEquals(true, methods.call("isAutoSortEnabled"));

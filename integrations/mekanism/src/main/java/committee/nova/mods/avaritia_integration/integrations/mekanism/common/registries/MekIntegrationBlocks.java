@@ -88,8 +88,8 @@ public class MekIntegrationBlocks {
         int processes = factoryTier.processes;
         Supplier<BlockMekIntegrationFactory<?>> blockSupplier = () -> new BlockMekIntegrationFactory<>(type);
         return MekIntegrationBlocks.registerTieredBlock(type,
-                        "_" + type.getMekIntegrationFactoryType().getRegistryNameComponent() + "_factory",
-                        blockSupplier, ItemBlockMekIntegrationFactory::new)
+                "_" + type.getMekIntegrationFactoryType().getRegistryNameComponent() + "_factory",
+                blockSupplier, ItemBlockMekIntegrationFactory::new)
                 .forItemHolder(holder -> {
                     switch (type.getMekIntegrationFactoryType()) {
                         case NEUTRON_COLLECTING -> holder

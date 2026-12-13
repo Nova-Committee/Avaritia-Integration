@@ -77,9 +77,12 @@ public abstract class TileEntityChemicalToItemMIFactory<RECIPE extends MekanismR
         }
         ConfigInfo chemicalConfig = configComponent.getConfig(TransmissionType.CHEMICAL);
         if (chemicalConfig != null) {
-            chemicalConfig.addSlotInfo(DataType.INPUT, TileComponentConfig.createInfo(TransmissionType.CHEMICAL, true, false, inputGasTanks));
-            chemicalConfig.addSlotInfo(DataType.OUTPUT, TileComponentConfig.createInfo(TransmissionType.CHEMICAL, false, true, inputGasTanks));
-            chemicalConfig.addSlotInfo(DataType.INPUT_OUTPUT, TileComponentConfig.createInfo(TransmissionType.CHEMICAL, true, true, inputGasTanks));
+            chemicalConfig.addSlotInfo(DataType.INPUT,
+                    TileComponentConfig.createInfo(TransmissionType.CHEMICAL, true, false, inputGasTanks));
+            chemicalConfig.addSlotInfo(DataType.OUTPUT,
+                    TileComponentConfig.createInfo(TransmissionType.CHEMICAL, false, true, inputGasTanks));
+            chemicalConfig.addSlotInfo(DataType.INPUT_OUTPUT,
+                    TileComponentConfig.createInfo(TransmissionType.CHEMICAL, true, true, inputGasTanks));
             chemicalConfig.setCanEject(false);
         }
     }
@@ -119,7 +122,8 @@ public abstract class TileEntityChemicalToItemMIFactory<RECIPE extends MekanismR
         }
     }
 
-    public boolean inputProducesOutput(int process, @NotNull ChemicalStack fallbackInput, @NotNull IInventorySlot outputTank, boolean updateCache) {
+    public boolean inputProducesOutput(int process, @NotNull ChemicalStack fallbackInput,
+                                       @NotNull IInventorySlot outputTank, boolean updateCache) {
         return outputTank.isEmpty() || getRecipeForInput(process, fallbackInput, outputTank, updateCache) != null;
     }
 
