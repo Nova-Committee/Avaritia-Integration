@@ -26,6 +26,7 @@ import mekanism.common.registration.impl.ContainerTypeRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.tier.FactoryTier;
 
+import java.util.Locale;
 import java.util.function.Supplier;
 
 import static mekanism.common.content.blocktype.BlockShapes.ENRICHING_FACTORY;
@@ -80,7 +81,7 @@ public class MekIntegrationFactory<TILE extends TileEntityMIFactory<?>> extends 
             if (tier.getBaseTier() != null) {
                 builder.withComputerSupport(tier, computerName);
             } else {
-                builder.withComputerSupport(tier.name().toLowerCase(java.util.Locale.ROOT) + computerName);
+                builder.withComputerSupport(tier.name().toLowerCase(Locale.ROOT) + computerName);
             }
             builder.withCustomShape(getShape(type));
             builder.with(switch (type) {

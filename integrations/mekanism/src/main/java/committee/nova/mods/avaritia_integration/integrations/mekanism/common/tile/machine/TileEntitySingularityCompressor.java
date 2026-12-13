@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+import lombok.Getter;
 import mekanism.api.IContentsListener;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.api.recipes.cache.CachedRecipe;
@@ -49,6 +50,7 @@ public class TileEntitySingularityCompressor extends TileEntityProgressMachine<I
     private final IInputHandler<@NotNull ItemStack> inputHandler;
     private final IOutputHandler<@NotNull ItemStack> outputHandler;
 
+    @Getter
     private MachineEnergyContainer<TileEntitySingularityCompressor> energyContainer;
     MIInputInventorySlot inputSlot;
     OutputInventorySlot outputSlot;
@@ -75,7 +77,7 @@ public class TileEntitySingularityCompressor extends TileEntityProgressMachine<I
         builder.addSlot(inputSlot = MIInputInventorySlot.at(this::containsRecipe, recipeCacheListener, 64, 17))
                 .tracksWarnings(slot -> slot.warning(WarningType.NO_MATCHING_RECIPE,
                         getWarningCheck(RecipeError.NOT_ENOUGH_INPUT)));
-        builder.addSlot(outputSlot = OutputInventorySlot.at(listener, 116, 35))
+        builder.addSlot(outputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 116, 35))
                 .tracksWarnings(slot -> slot.warning(WarningType.NO_SPACE_IN_OUTPUT,
                         getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
         builder.addSlot(
@@ -88,7 +90,7 @@ public class TileEntitySingularityCompressor extends TileEntityProgressMachine<I
                                                                           IContentsListener recipeCacheListener,
                                                                           IContentsListener recipeCacheUnpauseListener) {
         EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
-        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, listener));
+        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, recipeCacheUnpauseListener));
         return builder.build();
     }
 
@@ -126,9 +128,5 @@ public class TileEntitySingularityCompressor extends TileEntityProgressMachine<I
                 .setRequiredTicks(this::getTicksRequired)
                 .setOnFinish(this::markForSave)
                 .setOperatingTicksChanged(this::setOperatingTicks);
-    }
-
-    public MachineEnergyContainer<TileEntitySingularityCompressor> getEnergyContainer() {
-        return energyContainer;
     }
 }

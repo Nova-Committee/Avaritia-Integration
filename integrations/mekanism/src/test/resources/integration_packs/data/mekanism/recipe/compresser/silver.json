@@ -2,12 +2,12 @@
 	"type": "avaritia_integration:compressor",
 	"input": {
 		"count": 1000,
-		"tag": "c:ingots/lead"
+		"tag": "c:ingots/iron"
 	},
 	"output": {
 		"id": "avaritia:singularity",
 		"components": {
-			"avaritia:singularity_id": "avaritia:lead"
+			"avaritia:singularity_id": "avaritia:silver"
 		}
 	},
 	"neoforge:conditions": [
@@ -15,7 +15,7 @@
 			"type": "neoforge:not",
 			"value": {
 				"type": "neoforge:tag_empty",
-				"tag": "c:ingots/lead"
+				"tag": "c:ingots/silver"
 			}
 		}
 	]

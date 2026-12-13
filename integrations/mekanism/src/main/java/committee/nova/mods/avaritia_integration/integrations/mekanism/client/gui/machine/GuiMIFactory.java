@@ -85,6 +85,8 @@ public class GuiMIFactory extends
                             CachedRecipe.OperationTracker.RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT, cacheIndex));
             if (tile instanceof TileEntityItemToItemMIFactory<?>) {
                 progress.recipeViewerCategories(MekIntegrationRecipeViewerTypes.COMPRESSING);
+            } else if (tile instanceof TileEntityChemicalToItemMIFactory<?>) {
+                progress.recipeViewerCategories(MekIntegrationRecipeViewerTypes.COLLECTING);
             }
         }
     }
