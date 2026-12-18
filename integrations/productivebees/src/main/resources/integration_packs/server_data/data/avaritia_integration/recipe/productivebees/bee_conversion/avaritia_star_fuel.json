@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "productivebees:lava",
+  "result": "avaritia_integration:avaritia_star_fuel",
+  "item": {
+    "item": "avaritia:star_fuel"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:lava"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_star_fuel"
+    }
+  ]
+}

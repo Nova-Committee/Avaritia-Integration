@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "productivebees:netherite",
+  "result": "avaritia_integration:avaritia_blaze_cube",
+  "item": {
+    "item": "avaritia:blaze_cube_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:netherite"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_blaze_cube"
+    }
+  ]
+}

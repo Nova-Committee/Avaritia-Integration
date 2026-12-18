@@ -121,6 +121,13 @@ type = "required"
 versionRange = "[${mod_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies."avaritia_integration_all"]]
+modId = "avaritia_integration_productivebees"
+type = "required"
+versionRange = "[${mod_version},)"
+ordering = "AFTER"
+side = "BOTH"
 """
 
 apply from: rootProject.file('gradle/scripts/mod-project.gradle')
@@ -143,7 +150,8 @@ dependencies {
             ':integrations:slashblade',
             ':integrations:mysticalagriculture',
             ':integrations:gregtech',
-            ':integrations:thaumaturge'
+            ':integrations:thaumaturge',
+            ':integrations:productivebees'
     ]
 
     embeddedProjects.each { path ->

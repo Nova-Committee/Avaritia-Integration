@@ -1,0 +1,20 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "avaritia_integration:avaritia_diamond_lattice",
+  "parent2": "productivebees:withered",
+  "offspring": "avaritia_integration:avaritia_crystal_matrix",
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_diamond_lattice"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:withered"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_crystal_matrix"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:neutronium_comb"
+    },
+    {
+      "item": "avaritia_integration:neutronium_comb"
+    },
+    {
+      "item": "avaritia_integration:neutronium_comb"
+    },
+    {
+      "item": "avaritia_integration:neutronium_comb"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:comb_neutronium",
+    "count": 1
+  }
+}

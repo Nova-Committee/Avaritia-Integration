@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:infinity_comb"
+    },
+    {
+      "item": "avaritia_integration:infinity_comb"
+    },
+    {
+      "item": "avaritia_integration:infinity_comb"
+    },
+    {
+      "item": "avaritia_integration:infinity_comb"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:comb_infinity",
+    "count": 1
+  }
+}

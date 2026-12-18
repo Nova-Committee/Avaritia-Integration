@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "productivebees:diamond",
+  "result": "avaritia_integration:avaritia_diamond_lattice",
+  "item": {
+    "item": "avaritia:diamond_lattice_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:diamond"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_diamond_lattice"
+    }
+  ]
+}

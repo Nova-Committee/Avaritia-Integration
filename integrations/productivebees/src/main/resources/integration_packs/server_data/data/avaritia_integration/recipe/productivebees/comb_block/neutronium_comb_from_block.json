@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:comb_neutronium"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:neutronium_comb",
+    "count": 4
+  }
+}

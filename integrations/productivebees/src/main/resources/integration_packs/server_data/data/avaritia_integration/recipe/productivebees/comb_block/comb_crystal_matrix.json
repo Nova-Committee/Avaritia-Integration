@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:crystal_matrix_comb"
+    },
+    {
+      "item": "avaritia_integration:crystal_matrix_comb"
+    },
+    {
+      "item": "avaritia_integration:crystal_matrix_comb"
+    },
+    {
+      "item": "avaritia_integration:crystal_matrix_comb"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:comb_crystal_matrix",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+ext.ai_mod_id = 'avaritia_integration_productivebees'
+ext.ai_mod_name = 'Avaritia Integration Productive Bees'
+ext.ai_mod_description = 'Adds Avaritia themed honeycombs and comb blocks for Productive Bees.'
+ext.ai_run_directory = 'integrations/productivebees'
+ext.ai_dependency_blocks = """[[dependencies."avaritia_integration_productivebees"]]
+modId = "productivebees"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+"""
+apply from: rootProject.file('gradle/scripts/mod-project.gradle')
+
+// Productive Bees ships ProductiveLib only as a jar-in-jar, so its classes are missing from the
+// compile classpath. Pull the nested jar out of the Productive Bees artifact to compile against it.
+def productiveBeesArtifact = configurations.detachedConfiguration(dependencies.create(forge.productiveBees.get()))
+productiveBeesArtifact.transitive = false
+def extractProductiveLib = tasks.register('extractProductiveLib', Sync) {
+    from({ zipTree(productiveBeesArtifact.singleFile) }) {
+        include 'META-INF/jarjar/productivelib-*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('productivelib')
+}
+
+dependencies {
+    implementation forge.reAvaritia
+    implementation project(':core')
+    compileOnly forge.productiveBees
+    compileOnly fileTree(dir: layout.buildDirectory.dir('productivelib'), include: '*.jar').builtBy(extractProductiveLib)
+    runtimeOnly forge.productiveBees
+    runtimeOnly forge.jei
+}

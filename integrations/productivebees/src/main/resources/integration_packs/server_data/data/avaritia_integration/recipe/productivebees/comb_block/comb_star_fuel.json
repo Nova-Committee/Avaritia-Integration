@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:star_fuel_comb"
+    },
+    {
+      "item": "avaritia_integration:star_fuel_comb"
+    },
+    {
+      "item": "avaritia_integration:star_fuel_comb"
+    },
+    {
+      "item": "avaritia_integration:star_fuel_comb"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:comb_star_fuel",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:comb_crystal_matrix"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:crystal_matrix_comb",
+    "count": 4
+  }
+}

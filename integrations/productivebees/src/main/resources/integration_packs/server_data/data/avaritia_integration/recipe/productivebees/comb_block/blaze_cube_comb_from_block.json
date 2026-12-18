@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:comb_blaze_cube"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:blaze_cube_comb",
+    "count": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "avaritia_integration:avaritia_diamond_lattice",
+  "results": [
+    {
+      "item": {
+        "item": "avaritia_integration:diamond_lattice_comb"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_diamond_lattice"
+    }
+  ]
+}

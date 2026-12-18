@@ -1,0 +1,17 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "avaritia_integration:avaritia_crystal_matrix",
+  "results": [
+    {
+      "item": {
+        "item": "avaritia_integration:crystal_matrix_comb"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_crystal_matrix"
+    }
+  ]
+}

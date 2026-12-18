@@ -1,0 +1,39 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_crystal_matrix"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:crystal_matrix_ingot"
+      },
+      "chance": 0.6,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:diamond_lattice"
+      },
+      "chance": 0.2,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:nether_star"
+      },
+      "chance": 0.1,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

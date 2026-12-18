@@ -1,0 +1,15 @@
+{
+  "primaryColor": "#f0a330",
+  "secondaryColor": "#5a2a0a",
+  "particleColor": "#ffcc55",
+  "flowerBlock": "avaritia:blaze_cube_block",
+  "beeTexture": "avaritia_integration:textures/entity/bee/blaze_cube/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.blaze_cube",
+  "renderer": "default",
+  "size": 0.8,
+  "particleType": "lava",
+  "fireproof": true,
+  "breedingItem": "avaritia:blaze_cube_block",
+  "breedingItemCount": 1
+}

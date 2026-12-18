@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:comb_diamond_lattice"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:diamond_lattice_comb",
+    "count": 4
+  }
+}

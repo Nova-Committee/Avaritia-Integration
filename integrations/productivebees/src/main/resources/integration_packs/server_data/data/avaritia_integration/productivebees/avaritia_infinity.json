@@ -1,0 +1,14 @@
+{
+  "primaryColor": "#ffffff",
+  "secondaryColor": "#ff3ad8",
+  "particleColor": "#ff9cf0",
+  "flowerBlock": "avaritia:infinity",
+  "beeTexture": "avaritia_integration:textures/entity/bee/infinity/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.infinity",
+  "renderer": "default_crystal",
+  "size": 0.9,
+  "particleType": "pop",
+  "fireproof": true,
+  "selfbreed": false
+}
