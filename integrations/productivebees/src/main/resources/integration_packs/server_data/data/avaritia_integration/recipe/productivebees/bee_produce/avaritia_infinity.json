@@ -1,0 +1,17 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "avaritia_integration:avaritia_infinity",
+  "results": [
+    {
+      "item": {
+        "item": "avaritia_integration:infinity_comb"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_infinity"
+    }
+  ]
+}

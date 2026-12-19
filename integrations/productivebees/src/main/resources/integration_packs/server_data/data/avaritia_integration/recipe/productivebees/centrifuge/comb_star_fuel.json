@@ -1,0 +1,37 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_star_fuel"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:star_fuel"
+      },
+      "chance": 0.5,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:refined_coal"
+      },
+      "chance": 0.2,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:singularity"
+      },
+      "chance": 0.04
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "primaryColor": "#ffd84a",
+  "secondaryColor": "#b5541b",
+  "particleColor": "#fff2a8",
+  "flowerBlock": "avaritia:star_fuel_block",
+  "beeTexture": "avaritia_integration:textures/entity/bee/star_fuel/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.star_fuel",
+  "renderer": "default_shell",
+  "particleType": "rising",
+  "fireproof": true,
+  "selfbreed": false
+}

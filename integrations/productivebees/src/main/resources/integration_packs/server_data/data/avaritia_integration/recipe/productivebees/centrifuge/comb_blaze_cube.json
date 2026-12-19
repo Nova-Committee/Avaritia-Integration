@@ -1,0 +1,47 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_blaze_cube"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:blaze_cube"
+      },
+      "chance": 0.8,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:ancient_debris"
+      },
+      "chance": 0.1,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:blaze_rod"
+      },
+      "chance": 0.05,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:bone_block"
+      },
+      "chance": 0.05,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

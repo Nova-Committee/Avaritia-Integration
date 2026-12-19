@@ -1,0 +1,17 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "avaritia_integration:avaritia_neutronium",
+  "results": [
+    {
+      "item": {
+        "item": "avaritia_integration:neutronium_comb"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_neutronium"
+    }
+  ]
+}

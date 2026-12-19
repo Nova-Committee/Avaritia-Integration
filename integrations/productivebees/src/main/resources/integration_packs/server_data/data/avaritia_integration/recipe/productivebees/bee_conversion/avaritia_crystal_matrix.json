@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "avaritia_integration:avaritia_diamond_lattice",
+  "result": "avaritia_integration:avaritia_crystal_matrix",
+  "item": {
+    "item": "minecraft:nether_star"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_diamond_lattice"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_crystal_matrix"
+    }
+  ]
+}

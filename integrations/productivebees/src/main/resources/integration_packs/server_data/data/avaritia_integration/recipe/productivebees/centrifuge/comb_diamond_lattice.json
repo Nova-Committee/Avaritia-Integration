@@ -1,0 +1,39 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_diamond_lattice"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:diamond_lattice"
+      },
+      "chance": 0.85,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:netherite_scrap"
+      },
+      "chance": 0.05,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:diamond"
+      },
+      "chance": 0.1,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

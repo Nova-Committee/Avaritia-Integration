@@ -1,0 +1,14 @@
+{
+  "primaryColor": "#6b6b6b",
+  "secondaryColor": "#1c1c1c",
+  "particleColor": "#a0a0a0",
+  "flowerBlock": "avaritia:neutron",
+  "beeTexture": "avaritia_integration:textures/entity/bee/neutronium/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.neutronium",
+  "renderer": "default",
+  "size": 1.1,
+  "particleType": "portal",
+  "breedingItem": "avaritia:neutron_pile",
+  "breedingItemCount": 1
+}

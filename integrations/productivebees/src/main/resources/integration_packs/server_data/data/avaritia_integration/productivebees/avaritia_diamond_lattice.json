@@ -1,0 +1,13 @@
+{
+  "primaryColor": "#8ef0ea",
+  "secondaryColor": "#2b7c7a",
+  "particleColor": "#c9fffb",
+  "flowerBlock": "avaritia:diamond_lattice_block",
+  "beeTexture": "avaritia_integration:textures/entity/bee/diamond_lattice/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.diamond_lattice",
+  "renderer": "default_crystal",
+  "size": 0.7,
+  "breedingItem": "avaritia:diamond_lattice_block",
+  "breedingItemCount": 1
+}

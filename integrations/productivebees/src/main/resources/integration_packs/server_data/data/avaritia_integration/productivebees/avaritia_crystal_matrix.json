@@ -1,0 +1,12 @@
+{
+  "primaryColor": "#6fe3ff",
+  "secondaryColor": "#3a3aa8",
+  "particleColor": "#b8f4ff",
+  "flowerBlock": "avaritia:crystal_matrix",
+  "beeTexture": "avaritia_integration:textures/entity/bee/crystal_matrix/bee",
+  "createComb": false,
+  "description": "avaritia_integration.productivebees.description.crystal_matrix",
+  "renderer": "default_crystal",
+  "size": 0.8,
+  "selfbreed": false
+}
