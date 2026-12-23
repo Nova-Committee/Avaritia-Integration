@@ -17,7 +17,7 @@ public final class MekIntegrationRecipeViewerTypes {
     private MekIntegrationRecipeViewerTypes() {}
 
     public static final RVRecipeTypeWrapper<?, ChemicalStackToItemStackRecipe, ?> COLLECTING = new RVRecipeTypeWrapper<>(
-            MekIntegrationRecipeType.COLLECTING, ChemicalStackToItemStackRecipe.class, 20, 12, 132, 62,
+            MekIntegrationRecipeType.COLLECTING, ChemicalStackToItemStackRecipe.class, -20, -12, 132, 62,
             MekIntegrationBlocks.NEUTRON_COLLECTOR, factories(MekIntegrationFactoryType.NEUTRON_COLLECTING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToItemStackRecipe, ?> COMPRESSING = new RVRecipeTypeWrapper<>(

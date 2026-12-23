@@ -37,6 +37,7 @@ import mekanism.common.resource.BlockResourceInfo;
 import mekanism.common.tier.FactoryTier;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 public class MekIntegrationBlocks {
@@ -86,10 +87,9 @@ public class MekIntegrationBlocks {
         FactoryTier factoryTier = (FactoryTier) type.get(AttributeTier.class).tier();
         int processes = factoryTier.processes;
         Supplier<BlockMekIntegrationFactory<?>> blockSupplier = () -> new BlockMekIntegrationFactory<>(type);
-        return MekIntegrationBlocks
-                .<BlockMekIntegrationFactory<?>, ItemBlockMekIntegrationFactory>registerTieredBlock(type,
-                        "_" + type.getMekIntegrationFactoryType().getRegistryNameComponent() + "_factory",
-                        blockSupplier, ItemBlockMekIntegrationFactory::new)
+        return MekIntegrationBlocks.registerTieredBlock(type,
+                "_" + type.getMekIntegrationFactoryType().getRegistryNameComponent() + "_factory",
+                blockSupplier, ItemBlockMekIntegrationFactory::new)
                 .forItemHolder(holder -> {
                     switch (type.getMekIntegrationFactoryType()) {
                         case NEUTRON_COLLECTING -> holder
@@ -112,14 +112,14 @@ public class MekIntegrationBlocks {
     private static <BLOCK extends Block,
             ITEM extends BlockItem> BlockRegistryObject<BLOCK, ITEM> registerTieredBlock(BlockType type, String suffix,
                                                                                          Supplier<? extends BLOCK> blockSupplier,
-                                                                                         java.util.function.BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
+                                                                                         BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
         return registerTieredBlock(type.get(AttributeTier.class).tier(), suffix, blockSupplier, itemCreator);
     }
 
     private static <BLOCK extends Block,
             ITEM extends BlockItem> BlockRegistryObject<BLOCK, ITEM> registerTieredBlock(ITier tier, String suffix,
                                                                                          Supplier<? extends BLOCK> blockSupplier,
-                                                                                         java.util.function.BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
+                                                                                         BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
         return BLOCKS.register(tier.getBaseTier().getLowerName() + suffix, blockSupplier, itemCreator);
     }
 

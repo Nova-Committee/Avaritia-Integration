@@ -3,6 +3,7 @@ package committee.nova.mods.avaritia_integration.integrations.mekanism;
 import committee.nova.mods.avaritia_integration.AvaritiaIntegration;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.client.MekanismClient;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.network.to_server.MekIntegrationPacketGuiInteract;
+import committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.MekIntegrationRecipeType;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.registries.MekIntegrationBlocks;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.registries.MekIntegrationChemicals;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.registries.MekIntegrationContainerTypes;
@@ -29,8 +30,7 @@ public final class MekanismModule implements Module {
 
     @Override
     public void init(IEventBus registryBus) {
-        committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.MekIntegrationRecipeType
-                .register();
+        MekIntegrationRecipeType.register();
         MekIntegrationItems.ITEMS.register(registryBus);
         MekIntegrationBlocks.BLOCKS.register(registryBus);
         MekIntegrationContainerTypes.CONTAINER_TYPES.register(registryBus);

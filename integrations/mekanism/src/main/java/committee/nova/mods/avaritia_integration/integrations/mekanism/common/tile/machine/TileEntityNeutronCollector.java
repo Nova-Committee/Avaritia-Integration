@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+import lombok.Getter;
 import mekanism.api.AutomationType;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
@@ -66,6 +67,7 @@ public class TileEntityNeutronCollector extends TileEntityProgressMachine<Chemic
     private final IInputHandler<@NotNull ChemicalStack> inputHandler;
     private final IOutputHandler<@NotNull ItemStack> outputHandler;
 
+    @Getter
     private MachineEnergyContainer<TileEntityNeutronCollector> energyContainer;
 
     ChemicalInventorySlot gasInputSlot;
@@ -104,7 +106,7 @@ public class TileEntityNeutronCollector extends TileEntityProgressMachine<Chemic
                                                                           IContentsListener recipeCacheListener,
                                                                           IContentsListener recipeCacheUnpauseListener) {
         EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
-        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, listener));
+        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, recipeCacheUnpauseListener));
         return builder.build();
     }
 
@@ -114,7 +116,7 @@ public class TileEntityNeutronCollector extends TileEntityProgressMachine<Chemic
                                                                  IContentsListener recipeCacheUnpauseListener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(gasInputSlot = ChemicalInventorySlot.fill(gasTank, listener, 7, 56));
-        builder.addSlot(outputSlot = OutputInventorySlot.at(listener, 131, 36))
+        builder.addSlot(outputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 131, 36))
                 .tracksWarnings(slot -> slot.warning(WarningType.NO_SPACE_IN_OUTPUT,
                         getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
         builder.addSlot(
@@ -160,9 +162,5 @@ public class TileEntityNeutronCollector extends TileEntityProgressMachine<Chemic
                 .setRequiredTicks(this::getTicksRequired)
                 .setOnFinish(this::markForSave)
                 .setOperatingTicksChanged(this::setOperatingTicks);
-    }
-
-    public MachineEnergyContainer<TileEntityNeutronCollector> getEnergyContainer() {
-        return energyContainer;
     }
 }

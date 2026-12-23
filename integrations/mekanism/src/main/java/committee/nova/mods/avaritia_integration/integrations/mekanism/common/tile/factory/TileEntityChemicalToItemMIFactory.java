@@ -104,8 +104,7 @@ public abstract class TileEntityChemicalToItemMIFactory<RECIPE extends MekanismR
                             inputProducesOutput(index, stack.copyWithAmount(1), outputSlot[index], false),
                     ChemicalAttributeValidator.ALWAYS_ALLOW, recipeCacheLookupMonitors[index]);
             builder.addTank(inputTank[i]);
-            gasInputHandlers[i] = InputHelper.getInputHandler(inputTank[i],
-                    RecipeError.NOT_ENOUGH_INPUT);
+            gasInputHandlers[i] = InputHelper.getInputHandler(inputTank[i], RecipeError.NOT_ENOUGH_INPUT);
         }
     }
 

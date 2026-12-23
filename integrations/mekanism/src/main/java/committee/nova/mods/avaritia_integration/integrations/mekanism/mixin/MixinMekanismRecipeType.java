@@ -1,24 +1,31 @@
 package committee.nova.mods.avaritia_integration.integrations.mekanism.mixin;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.RecipeInput;
+import committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.MekIntegrationRecipeType;
+import committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.ReAvaritiaCompressorRecipes;
 
-import mekanism.api.recipes.MekanismRecipe;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+
+import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.common.recipe.MekanismRecipeType;
-import mekanism.common.recipe.lookup.cache.IInputRecipeCache;
-import mekanism.common.registration.impl.RecipeTypeRegistryObject;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Invoker;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.function.Function;
+import java.util.List;
 
 @Mixin(value = MekanismRecipeType.class, remap = false)
-public interface MixinMekanismRecipeType {
+public abstract class MixinMekanismRecipeType {
 
-    @Invoker("register")
-    static <INPUT extends RecipeInput, RECIPE extends MekanismRecipe<INPUT>,
-            CACHE extends IInputRecipeCache> RecipeTypeRegistryObject<INPUT, RECIPE, CACHE> avaritia$register(ResourceLocation name,
-                                                                                                              Function<MekanismRecipeType<INPUT, RECIPE, CACHE>, CACHE> cacheCreator) {
-        throw new AssertionError();
+    @Inject(method = "getRecipesUncached", at = @At("RETURN"), cancellable = true)
+    private void avaritia$addCompressorRecipes(RecipeManager recipeManager, @Nullable RegistryAccess registryAccess,
+                                               CallbackInfoReturnable<List<RecipeHolder<ItemStackToItemStackRecipe>>> cir) {
+        var type = MekIntegrationRecipeType.MEK_COMPRESSING;
+        if (type != null && (Object) this == type.getRecipeType()) {
+            cir.setReturnValue(ReAvaritiaCompressorRecipes.merge(recipeManager, registryAccess, cir.getReturnValue()));
+        }
     }
 }

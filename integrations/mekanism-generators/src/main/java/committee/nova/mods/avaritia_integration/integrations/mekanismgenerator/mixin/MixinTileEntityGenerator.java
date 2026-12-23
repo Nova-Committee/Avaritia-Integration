@@ -12,6 +12,7 @@ import mekanism.api.RelativeSide;
 import mekanism.common.capabilities.energy.BasicEnergyContainer;
 import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
 import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
+import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.generators.common.tile.TileEntityGenerator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -40,7 +41,7 @@ public abstract class MixinTileEntityGenerator {
                 !(self instanceof InfinityAdvancedSolarGeneratorBlockEntity)) {
             return;
         }
-        Supplier<Direction> facing = ((mekanism.common.tile.base.TileEntityMekanism) self).facingSupplier;
+        Supplier<Direction> facing = ((TileEntityMekanism) self).facingSupplier;
         EnergyContainerHelper builder = EnergyContainerHelper.forSide(facing);
         builder.addContainer(
                 energyContainer = BigIntegerEnergyContainer.output(MekBigEnergy.INFINITY_CAPACITY, listener),

@@ -4,10 +4,23 @@ ext.ai_mod_description = 'Avaritia Integration module for Mekanism Generators.'
 ext.ai_run_directory = 'integrations/mekanism-generators'
 apply from: rootProject.file('gradle/scripts/mod-project.gradle')
 
+neoForge.unitTest {
+    enable()
+    testedMod = neoForge.mods."${ai_mod_id}"
+}
+
 dependencies {
     implementation forge.reAvaritia
     implementation project(':core')
     implementation project(':integrations:mekanism')
     implementation forge.mekanism
     implementation variantOf(forge.mekanism) { classifier('generators') }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    // CC: Tweaked 1.113.1 for NeoForge 1.21.1.
+    testImplementation 'maven.modrinth:cc-tweaked:CRVodEhR'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }

@@ -1,6 +1,7 @@
 package committee.nova.mods.avaritia_integration.integrations.mekanism.client.jei;
 
 import committee.nova.mods.avaritia_integration.AvaritiaIntegration;
+import committee.nova.mods.avaritia_integration.api.load.IntegrationLoadApi;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.client.jei.machine.ChemicalStackToItemStackRecipeCategory;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.client.recipe_viewer.MekIntegrationRecipeViewerTypes;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.MekIntegrationRecipeType;
@@ -27,7 +28,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     private static boolean shouldLoad() {
-        return committee.nova.mods.avaritia_integration.api.load.IntegrationLoadApi
+        return IntegrationLoadApi
                 .shouldLoad("avaritia_integration_mekanism") && !Mekanism.hooks.emi.isLoaded();
     }
 
@@ -38,7 +39,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerCategories(IRecipeCategoryRegistration registry) {
+    public void registerCategories(@NotNull IRecipeCategoryRegistration registry) {
         if (!shouldLoad()) {
             return;
         }
@@ -50,7 +51,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerRecipes(IRecipeRegistration registry) {
+    public void registerRecipes(@NotNull IRecipeRegistration registry) {
         if (!shouldLoad()) {
             return;
         }
@@ -65,7 +66,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     @Override
-    public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
+    public void registerRecipeCatalysts(@NotNull IRecipeCatalystRegistration registry) {
         if (!shouldLoad()) {
             return;
         }
