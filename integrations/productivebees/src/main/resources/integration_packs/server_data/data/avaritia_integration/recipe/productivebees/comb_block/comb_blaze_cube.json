@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:blaze_cube_comb"
+    },
+    {
+      "item": "avaritia_integration:blaze_cube_comb"
+    },
+    {
+      "item": "avaritia_integration:blaze_cube_comb"
+    },
+    {
+      "item": "avaritia_integration:blaze_cube_comb"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:comb_blaze_cube",
+    "count": 1
+  }
+}

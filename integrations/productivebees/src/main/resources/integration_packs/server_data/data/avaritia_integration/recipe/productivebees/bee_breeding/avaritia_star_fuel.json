@@ -1,0 +1,20 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "avaritia_integration:avaritia_blaze_cube",
+  "parent2": "productivebees:coal",
+  "offspring": "avaritia_integration:avaritia_star_fuel",
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_blaze_cube"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:coal"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_star_fuel"
+    }
+  ]
+}

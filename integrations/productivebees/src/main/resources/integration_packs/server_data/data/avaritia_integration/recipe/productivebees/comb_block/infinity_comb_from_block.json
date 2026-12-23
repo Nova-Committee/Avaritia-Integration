@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "avaritia_integration:comb_infinity"
+    }
+  ],
+  "result": {
+    "id": "avaritia_integration:infinity_comb",
+    "count": 4
+  }
+}

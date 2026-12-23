@@ -1,0 +1,24 @@
+{
+  "type": "avaritia:compressor",
+  "ingredient": {
+    "item": "avaritia:neutron_pile"
+  },
+  "inputCount": 100,
+  "result": {
+    "id": "productivebees:spawn_egg_configurable_bee",
+    "count": 1,
+    "components": {
+      "minecraft:entity_data": {
+        "type": "avaritia_integration:avaritia_neutronium",
+        "id": "productivebees:configurable_bee"
+      }
+    }
+  },
+  "timeCost": 240,
+  "neoforge:conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "avaritia_integration:avaritia_neutronium"
+    }
+  ]
+}

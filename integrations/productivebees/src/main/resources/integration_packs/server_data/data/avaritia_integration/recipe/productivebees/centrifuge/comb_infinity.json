@@ -1,0 +1,31 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_infinity"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:infinity_catalyst"
+      },
+      "chance": 0.2,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:infinity_nugget"
+      },
+      "chance": 0.001,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

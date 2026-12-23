@@ -1,0 +1,47 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "avaritia_integration:comb_neutronium"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "avaritia:neutron_pile"
+      },
+      "chance": 0.85,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:neutron_nugget"
+      },
+      "chance": 0.25,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:neutron_ingot"
+      },
+      "chance": 0.1,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "avaritia:neutron"
+      },
+      "chance": 0.01,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "productivebees:wax"
+      },
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

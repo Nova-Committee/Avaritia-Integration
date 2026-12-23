@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "committee.nova.mods.avaritia_integration.integrations.productivebees.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"MixinBlockEntityItemStackHandler"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"minVersion": "0.8"
+}

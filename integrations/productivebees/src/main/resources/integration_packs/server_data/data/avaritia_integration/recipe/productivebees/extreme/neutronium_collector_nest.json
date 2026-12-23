@@ -1,0 +1,32 @@
+{
+  "type": "avaritia:shaped_table",
+  "tier": 2,
+  "pattern": [
+    "IIIII",
+    "IPHPI",
+    "IBCBI",
+    "IPPPI",
+    "IIIII"
+  ],
+  "key": {
+    "I": {
+      "item": "avaritia:neutron_ingot"
+    },
+    "P": {
+      "item": "avaritia:neutron_pile"
+    },
+    "B": {
+      "item": "avaritia:neutron"
+    },
+    "H": {
+      "tag": "productivebees:advanced_beehives"
+    },
+    "C": {
+      "item": "avaritia:neutron_collector"
+    }
+  },
+  "result": {
+    "id": "avaritia_integration:neutronium_collector_nest",
+    "count": 1
+  }
+}
